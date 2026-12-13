@@ -2,7 +2,7 @@
 
 A Locsi (ESP32) öntözővezérlő helyi, felhő nélküli vezérlése. A vezérlő a hálózaton automatikusan megjelenik (mDNS).
 
-[![Telepítés HACS-ból](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Tuzzy007&repository=locsi-homeassistant&category=integration)
+[![Telepítés HACS-ból](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Tuzzy007&repository=slocsi-HA&category=integration)
 
 ## Kell hozzá
 - Locsi vezérlő **3.6.0** vagy újabb firmware-rel
