@@ -1,4 +1,4 @@
-# Locsi öntözés – Home Assistant integráció
+# Locsi öntözés – Home Assistant integráció 1.0.1
 
 A Locsi (ESP32) öntözővezérlő helyi, felhő nélküli vezérlése. A vezérlő a hálózaton automatikusan megjelenik (mDNS).
 
