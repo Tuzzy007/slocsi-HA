@@ -1,0 +1,65 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "zeroconf_confirm": {
+        "title": "Locsi controller found",
+        "description": "Address: {host}. Enter the device PIN (Locsi app → device WiFi dialog).",
+        "data": {
+          "pin": "Device PIN"
+        }
+      },
+      "user": {
+        "title": "Add Locsi",
+        "description": "The PIN is shown in the device WiFi dialog of the Locsi app.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port",
+          "pin": "Device PIN"
+        }
+      },
+      "reauth_confirm": {
+        "title": "PIN changed",
+        "description": "The PIN is shown in the device WiFi dialog of the Locsi app.",
+        "data": {
+          "pin": "Device PIN"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong PIN.",
+      "locked": "Too many wrong PINs: the device is locked for 1 minute.",
+      "outdated": "Old firmware: update to 3.6.0 or newer.",
+      "cannot_connect": "Cannot connect to the device.",
+      "wrong_device": "A different device answers at this address."
+    },
+    "abort": {
+      "already_configured": "Device is already configured.",
+      "already_in_progress": "Setup is already in progress.",
+      "cannot_connect": "Cannot connect to the device.",
+      "reauth_successful": "PIN updated."
+    }
+  },
+  "entity": {
+    "switch": {
+      "zone": {
+        "name": "Zone {zone}"
+      }
+    },
+    "button": {
+      "stop_all": {
+        "name": "Stop all"
+      }
+    },
+    "number": {
+      "duration": {
+        "name": "Run duration"
+      }
+    },
+    "sensor": {
+      "rain": {
+        "name": "Rain"
+      }
+    }
+  }
+}

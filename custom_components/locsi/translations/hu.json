@@ -1,0 +1,65 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "zeroconf_confirm": {
+        "title": "Locsi vezérlő a hálózaton",
+        "description": "Cím: {host}. Add meg az eszköz PIN-kódját (Locsi app → eszköz WiFi ablaka).",
+        "data": {
+          "pin": "Eszköz PIN"
+        }
+      },
+      "user": {
+        "title": "Locsi hozzáadása",
+        "description": "A PIN a Locsi appban az eszköz WiFi ablakában látható.",
+        "data": {
+          "host": "IP-cím vagy hosztnév",
+          "port": "Port",
+          "pin": "Eszköz PIN"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Megváltozott a PIN",
+        "description": "A PIN a Locsi appban az eszköz WiFi ablakában látható.",
+        "data": {
+          "pin": "Eszköz PIN"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Hibás PIN.",
+      "locked": "Túl sok hibás PIN: az eszköz 1 percre zárolt.",
+      "outdated": "Régi firmware: frissítsd 3.6.0-ra vagy újabbra.",
+      "cannot_connect": "Az eszköz nem érhető el.",
+      "wrong_device": "Ezen a címen egy másik eszköz válaszol."
+    },
+    "abort": {
+      "already_configured": "Ez az eszköz már hozzá van adva.",
+      "already_in_progress": "A beállítás már folyamatban van.",
+      "cannot_connect": "Az eszköz nem érhető el.",
+      "reauth_successful": "A PIN frissítve."
+    }
+  },
+  "entity": {
+    "switch": {
+      "zone": {
+        "name": "Zóna {zone}"
+      }
+    },
+    "button": {
+      "stop_all": {
+        "name": "Összes leállítása"
+      }
+    },
+    "number": {
+      "duration": {
+        "name": "Indítási időtartam"
+      }
+    },
+    "sensor": {
+      "rain": {
+        "name": "Eső"
+      }
+    }
+  }
+}
