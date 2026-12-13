@@ -59,7 +59,35 @@
     "sensor": {
       "rain": {
         "name": "Rain"
+      },
+      "next_watering": {
+        "name": "Next watering"
+      },
+      "smart_multiplier": {
+        "name": "Smart watering multiplier"
       }
+    },
+    "calendar": {
+      "watering": {
+        "name": "Watering calendar"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Locsi cloud (optional)",
+        "description": "In the Locsi app: Settings → Home Assistant / API → generate a token. Leave empty for local data only.",
+        "data": {
+          "cloud_token": "API token",
+          "cloud_url": "API URL"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Invalid token.",
+      "https_required": "The URL must start with https://.",
+      "cloud_unavailable": "Server unreachable or not updated yet."
     }
   }
 }

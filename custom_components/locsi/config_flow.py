@@ -7,8 +7,14 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlowWithReload,
+)
 from homeassistant.const import CONF_HOST, CONF_PIN, CONF_PORT
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
@@ -18,8 +24,9 @@ from .api import (
     LocsiError,
     LocsiLockedError,
     LocsiOutdatedError,
+    async_get_cloud,
 )
-from .const import DOMAIN
+from .const import CONF_CLOUD_TOKEN, CONF_CLOUD_URL, DEFAULT_CLOUD_URL, DOMAIN
 
 PIN_SCHEMA = vol.Schema({vol.Required(CONF_PIN): str})
 
@@ -32,6 +39,11 @@ class LocsiConfigFlow(ConfigFlow, domain=DOMAIN):
     """Locsi vezérlő hozzáadása."""
 
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> LocsiOptionsFlow:
+        return LocsiOptionsFlow()
 
     def __init__(self) -> None:
         self._host = ""
@@ -149,4 +161,48 @@ class LocsiConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         return self.async_show_form(
             step_id="reauth_confirm", data_schema=PIN_SCHEMA, errors=errors
+        )
+
+
+class LocsiOptionsFlow(OptionsFlowWithReload):
+    """Opcionális felhő-kapcsolat: naptár-előzmények, kihagyások, okos terv."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            token = user_input.get(CONF_CLOUD_TOKEN, "").strip()
+            url = user_input[CONF_CLOUD_URL].strip()
+            if not token:
+                return self.async_create_entry(data={})
+            if not url.startswith("https://"):
+                errors = {"base": "https_required"}
+            else:
+                try:
+                    await async_get_cloud(async_get_clientsession(self.hass), url, token)
+                except LocsiAuthError:
+                    errors = {"base": "invalid_token"}
+                except (LocsiError, ValueError):
+                    errors = {"base": "cloud_unavailable"}
+                else:
+                    return self.async_create_entry(
+                        data={CONF_CLOUD_TOKEN: token, CONF_CLOUD_URL: url}
+                    )
+        options = self.config_entry.options
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema(
+                {
+                    vol.Optional(
+                        CONF_CLOUD_TOKEN,
+                        description={"suggested_value": options.get(CONF_CLOUD_TOKEN, "")},
+                    ): str,
+                    vol.Required(
+                        CONF_CLOUD_URL,
+                        default=options.get(CONF_CLOUD_URL, DEFAULT_CLOUD_URL),
+                    ): str,
+                }
+            ),
+            errors=errors,
         )

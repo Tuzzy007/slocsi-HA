@@ -59,7 +59,35 @@
     "sensor": {
       "rain": {
         "name": "Eső"
+      },
+      "next_watering": {
+        "name": "Következő locsolás"
+      },
+      "smart_multiplier": {
+        "name": "Okos öntözés szorzó"
       }
+    },
+    "calendar": {
+      "watering": {
+        "name": "Locsolási naptár"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Locsi felhő (opcionális)",
+        "description": "A Locsi appban: Beállítások → Home Assistant / API → Token generálása. Üresen hagyva csak a helyi adatok látszanak.",
+        "data": {
+          "cloud_token": "API token",
+          "cloud_url": "API cím"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Érvénytelen token.",
+      "https_required": "Csak https:// cím adható meg.",
+      "cloud_unavailable": "A szerver nem érhető el, vagy még nincs frissítve."
     }
   }
 }

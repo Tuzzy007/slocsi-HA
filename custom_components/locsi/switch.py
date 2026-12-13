@@ -46,6 +46,7 @@ class LocsiZoneSwitch(LocsiEntity, SwitchEntity):
         super().__init__(coordinator, f"zone_{zone + 1}")
         self._zone = zone
         self._attr_translation_placeholders = {"zone": str(zone + 1)}
+        self._attr_extra_state_attributes = {"zone": zone + 1}
 
     @property
     def available(self) -> bool:

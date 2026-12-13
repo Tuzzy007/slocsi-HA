@@ -70,6 +70,12 @@ class LocsiClient:
             raise LocsiOutdatedError("Firmware 3.6.0 vagy újabb szükséges")
         return state
 
+    async def async_get_schedules(self) -> list[dict[str, Any]]:
+        data = await self._request("GET", "/api/sched")
+        if not isinstance(data, list):
+            raise LocsiError("Váratlan válasz")
+        return data
+
     async def async_start_zone(self, zone: int, minutes: int) -> None:
         await self._request(
             "POST", "/api/zone", {"zone": zone, "action": "toggle", "duration": minutes}
@@ -80,3 +86,26 @@ class LocsiClient:
 
     async def async_stop_all(self) -> None:
         await self._request("POST", "/api/stopall")
+
+
+async def async_get_cloud(
+    session: aiohttp.ClientSession, url: str, token: str
+) -> dict[str, Any]:
+    """Naptár és okos terv a Locsi szerverről (csak olvasó token)."""
+    try:
+        async with session.get(
+            URL(url).update_query(action="ha_calendar"),
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT),
+            allow_redirects=False,
+        ) as response:
+            if response.status == 401:
+                raise LocsiAuthError("Érvénytelen token")
+            if response.status != 200:
+                raise LocsiError(f"HTTP {response.status}")
+            data = await response.json(content_type=None)
+    except (aiohttp.ClientError, TimeoutError, ValueError) as err:
+        raise LocsiError(str(err) or type(err).__name__) from err
+    if not isinstance(data, dict) or not isinstance(data.get("days"), dict):
+        raise LocsiError("Váratlan válasz (frissítve van a szerver?)")
+    return data
