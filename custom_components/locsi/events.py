@@ -90,6 +90,44 @@ def _local_day(coordinator: LocsiCoordinator, day: date) -> Iterator[CalendarEve
                 )
 
 
+def _outside_window(
+    coordinator: LocsiCoordinator, day: date, today: date
+) -> Iterator[CalendarEvent]:
+    """A felhő napi ablakán kívül: teljes kihagyás-lista és trágyázási napló."""
+    cloud = coordinator.cloud or {}
+    iso = day.isoformat()
+    blocks = [
+        b for b in cloud.get("blocks") or []
+        if str(b.get("from", "")) <= iso <= str(b.get("to", ""))
+    ]
+    fertilize = [
+        {"time": str(f.get("date", ""))[11:16], "note": f.get("note")}
+        for f in cloud.get("fertilize_log") or []
+        if str(f.get("date", ""))[:10] == iso
+    ]
+    waterings: list[dict[str, Any]] = []
+    if day >= today:
+        owned = coordinator.data["owned"]
+        for sched in coordinator.schedules:
+            days = sched.get("days") or []
+            minutes = int(sched.get("duration") or 0)
+            if not sched.get("enabled") or day.weekday() >= len(days) or not days[day.weekday()] or minutes <= 0:
+                continue
+            clock = f"{int(sched.get('hour', 0)):02d}:{int(sched.get('minute', 0)):02d}"
+            for zone, selected in enumerate(sched.get("zones") or []):
+                if not selected or zone >= len(owned):
+                    continue
+                run = {"time": clock, "zone": zone, "minutes": minutes, "status": "planned"}
+                for block in blocks:
+                    if not block.get("zones") or zone in block["zones"]:
+                        run.update(status="skipped", reason=block.get("kind"), note=block.get("note"))
+                        break
+                waterings.append(run)
+    yield from _cloud_day(
+        coordinator, day, {"waterings": waterings, "fertilize": fertilize, "blocks": blocks}
+    )
+
+
 def build_events(
     coordinator: LocsiCoordinator, start: datetime, end: datetime
 ) -> list[CalendarEvent]:
@@ -104,6 +142,8 @@ def build_events(
         data = cloud_days.get(day.isoformat())
         if data is not None:
             events.extend(_cloud_day(coordinator, day, data))
+        elif coordinator.cloud:
+            events.extend(_outside_window(coordinator, day, today))
         elif day >= today:  # a múltról a helyi ütemezés nem tud semmit
             events.extend(_local_day(coordinator, day))
         day += timedelta(days=1)

@@ -7,7 +7,7 @@ SCAN_INTERVAL = timedelta(seconds=10)
 # Az eszköz a parancsot szinkron hajtja végre (közben a felhő felé is jelent), ezért bő időkorlát.
 REQUEST_TIMEOUT = 25
 SCHEDULE_INTERVAL = 60  # mp – helyi ütemezés
-CLOUD_INTERVAL = 300  # mp – felhős naptár és okos terv
+CLOUD_INTERVAL = 120  # mp – felhős naptár és okos terv
 CONF_CLOUD_TOKEN = "cloud_token"
 CONF_CLOUD_URL = "cloud_url"
 DEFAULT_CLOUD_URL = "https://slocsi.hu/api.php"

@@ -35,7 +35,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             [StaticPathConfig(CARD_URL, str(card), False)]
         )
         if "frontend" in hass.config.components:
-            add_extra_js_url(hass, f"{CARD_URL}?v=1.1.0")
+            add_extra_js_url(hass, f"{CARD_URL}?v=1.2.0")
     return True
 
 

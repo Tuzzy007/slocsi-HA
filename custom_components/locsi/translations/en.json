@@ -85,7 +85,7 @@
       }
     },
     "error": {
-      "invalid_token": "Invalid token.",
+      "invalid_token": "Invalid token, or the server PHP files are not updated yet.",
       "https_required": "The URL must start with https://.",
       "cloud_unavailable": "Server unreachable or not updated yet."
     }

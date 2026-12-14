@@ -47,6 +47,7 @@ class LocsiCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.duration = DEFAULT_DURATION  # kézi indítás időtartama (perc)
         self.schedules: list[dict[str, Any]] = []
         self.cloud: dict[str, Any] | None = None
+        self.cloud_error: str | None = None
         self._schedules_at = 0.0
         self._cloud_at = 0.0
 
@@ -68,7 +69,9 @@ class LocsiCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     self.config_entry.options[CONF_CLOUD_URL],
                     token,
                 )
+                self.cloud_error = None
             except LocsiError as err:
+                self.cloud_error = str(err)
                 # Elavult tervet nem mutatunk; helyi ütemezésre esünk vissza.
                 self.cloud = None
                 _LOGGER.warning("A Locsi felhő nem érhető el: %s", err)

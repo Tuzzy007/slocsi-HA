@@ -2,7 +2,7 @@
 
 A Locsi (ESP32) öntözővezérlő helyi, felhő nélküli vezérlése. A vezérlő a hálózaton automatikusan megjelenik (mDNS).
 
-[![Telepítés HACS-ból](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Tuzzy007&repository=slocsi-HA&category=integration)
+[![Telepítés HACS-ból](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=FELHASZNALO&repository=locsi-homeassistant&category=integration)
 
 ## Kell hozzá
 - Locsi vezérlő **3.6.0** vagy újabb firmware-rel
@@ -26,5 +26,5 @@ A helyi kapcsolat sima HTTP, a PIN titkosítatlanul megy a hálózaton. Csak meg
 és a vezérlő 80-as portját ne tedd ki az internetre.
 
 ## Kártya és naptár
-Műszerfal → Kártya hozzáadása → **Locsi öntözés**. A naptár az ütemezéseket mutatja.
+Műszerfal → Kártya hozzáadása → **Locsi öntözés**. A szerkesztőben állítható a téma, a sorrend, a zónák neve és ikonja. A naptár helyben az ütemezéseket mutatja.
 Kihagyások, előzmények és okos öntözés: az integráció *Beállítás* gombjánál add meg a Locsi appban generált API tokent.

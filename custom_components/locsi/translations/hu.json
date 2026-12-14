@@ -85,7 +85,7 @@
       }
     },
     "error": {
-      "invalid_token": "Érvénytelen token.",
+      "invalid_token": "Érvénytelen token, vagy a szerveren még nincsenek frissítve a PHP fájlok.",
       "https_required": "Csak https:// cím adható meg.",
       "cloud_unavailable": "A szerver nem érhető el, vagy még nincs frissítve."
     }
