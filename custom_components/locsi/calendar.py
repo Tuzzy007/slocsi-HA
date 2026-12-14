@@ -38,7 +38,7 @@ class LocsiCalendar(LocsiEntity, CalendarEntity):
         return {
             "cloud": status,
             "cloud_error": coordinator.cloud_error,
-            "zone_names": (coordinator.cloud or {}).get("zone_names") or [],
+            "zone_names": coordinator.zone_names,
         }
 
     @property

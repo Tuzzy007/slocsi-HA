@@ -49,6 +49,10 @@ class LocsiZoneSwitch(LocsiEntity, SwitchEntity):
         self._attr_extra_state_attributes = {"zone": zone + 1}
 
     @property
+    def name(self) -> str | None:
+        return self.coordinator.zone_name(self._zone) or super().name
+
+    @property
     def available(self) -> bool:
         return super().available and bool(self.coordinator.data["owned"][self._zone])
 

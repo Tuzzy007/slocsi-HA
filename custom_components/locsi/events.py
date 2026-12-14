@@ -15,10 +15,7 @@ KINDS = {"guest": "vendég", "event": "esemény", "other": "egyéb"}
 
 
 def _zone_name(coordinator: LocsiCoordinator, zone: int) -> str:
-    names = (coordinator.cloud or {}).get("zone_names") or []
-    if 0 <= zone < len(names) and names[zone]:
-        return str(names[zone])
-    return f"Zóna {zone + 1}"
+    return coordinator.zone_name(zone) or f"Zóna {zone + 1}"
 
 
 def _timed(day: date, clock: str, minutes: int, summary: str, description: str = "") -> CalendarEvent:

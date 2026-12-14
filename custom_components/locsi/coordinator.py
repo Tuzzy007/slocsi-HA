@@ -10,6 +10,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import LocsiAuthError, LocsiClient, LocsiError, async_get_cloud
@@ -50,6 +51,20 @@ class LocsiCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.cloud_error: str | None = None
         self._schedules_at = 0.0
         self._cloud_at = 0.0
+        # A Locsi appban adott zónanevek; lemezre mentve, hogy felhő nélkül is megmaradjanak.
+        self.zone_names: list[str] = []
+        self._store: Store[dict[str, Any]] = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}")
+
+    async def _async_setup(self) -> None:
+        stored = await self._store.async_load()
+        if stored and self.config_entry.options.get(CONF_CLOUD_TOKEN):
+            self.zone_names = stored.get("zone_names", [])
+
+    def zone_name(self, zone: int) -> str | None:
+        """A 0-alapú zóna saját neve, ha ismert."""
+        if 0 <= zone < len(self.zone_names):
+            return self.zone_names[zone] or None
+        return None
 
     async def _async_refresh_extras(self) -> None:
         """Ütemezés és felhős adatok: hibájuk nem teszi elérhetetlenné az eszközt."""
@@ -70,6 +85,10 @@ class LocsiCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     token,
                 )
                 self.cloud_error = None
+                names = [str(n or "").strip() for n in self.cloud.get("zone_names") or []]
+                if names != self.zone_names:
+                    self.zone_names = names
+                    await self._store.async_save({"zone_names": names})
             except LocsiError as err:
                 self.cloud_error = str(err)
                 # Elavult tervet nem mutatunk; helyi ütemezésre esünk vissza.
